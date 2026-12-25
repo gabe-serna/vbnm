@@ -27,9 +27,11 @@ export function LobbyScreen({ data, onSession }: LobbyProps) {
   const discovery = useRef<NativeTransport | null>(null);
   const handedOff = useRef(false);
 
-  // Discovery runs while this screen is visible. If the native module is missing
-  // (Android, web, or a build without it), say so; the offline demo still works.
+  const lanAvailable = NativeTransport.isAvailable();
+
+  // Only start discovery in builds that actually contain the LAN module.
   useEffect(() => {
+    if (!lanAvailable) return;
     const t = new NativeTransport();
     discovery.current = t;
     handedOff.current = false;
@@ -40,14 +42,15 @@ export function LobbyScreen({ data, onSession }: LobbyProps) {
     try {
       t.startDiscovery();
     } catch (e) {
-      setError(`Native LAN transport unavailable: ${errMsg(e)}`);
+      setError(`LAN discovery failed: ${errMsg(e)}`);
     }
     return () => {
       unsub();
-      // If we joined, the ClientSession owns this transport now; don't close it.
+      // If hosting or joining succeeded, the session owns this transport now.
       if (!handedOff.current) void t.close().catch(() => {});
+      discovery.current = null;
     };
-  }, []);
+  }, [lanAvailable]);
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -111,23 +114,28 @@ export function LobbyScreen({ data, onSession }: LobbyProps) {
         spellCheck={false}
       />
 
-      <Pressable style={[styles.btn, busy && styles.disabled]} disabled={busy} onPress={host}>
-        <Text style={styles.btnText}>Host a game</Text>
-      </Pressable>
-
-      <Text style={styles.section}>Nearby games</Text>
-      <FlatList
-        style={styles.list}
-        data={hosts}
-        keyExtractor={(h) => h.id}
-        ListEmptyComponent={<Text style={styles.muted}>Searching the local network…</Text>}
-        renderItem={({ item }) => (
-          <Pressable style={styles.host} disabled={busy} onPress={() => join(item)}>
-            <Text style={styles.hostText}>{item.name}</Text>
-            <Text style={styles.muted}>Join ›</Text>
+      {lanAvailable ? (
+        <>
+          <Pressable style={[styles.btn, busy && styles.disabled]} disabled={busy} onPress={host}>
+            <Text style={styles.btnText}>Host a game</Text>
           </Pressable>
-        )}
-      />
+          <Text style={styles.section}>Nearby games</Text>
+          <FlatList
+            style={styles.list}
+            data={hosts}
+            keyExtractor={(h) => h.id}
+            ListEmptyComponent={<Text style={styles.muted}>Searching the local network…</Text>}
+            renderItem={({ item }) => (
+              <Pressable style={styles.host} disabled={busy} onPress={() => join(item)}>
+                <Text style={styles.hostText}>{item.name}</Text>
+                <Text style={styles.muted}>Join ›</Text>
+              </Pressable>
+            )}
+          />
+        </>
+      ) : (
+        <Text style={styles.muted}>Offline only. LAN play needs a Word Bomb iOS development build.</Text>
+      )}
 
       {error && <Text style={styles.err}>{error}</Text>}
 

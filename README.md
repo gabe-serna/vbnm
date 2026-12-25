@@ -1,6 +1,6 @@
 # Word Bomb
 
-A bare LAN multiplayer word game on Expo SDK 58 (`expo@58.1.5` in the lockfile), React Native and strict TypeScript. One iPhone hosts and plays. The other iPhones join over Wi-Fi. No server and no Expo Go. Use the **Offline demo** to play against three fake clients without LAN sockets.
+A bare LAN multiplayer word game on Expo SDK 58 (`expo@58.1.5` in the lockfile), React Native and strict TypeScript. One iPhone hosts and plays. The other iPhones join over Wi-Fi. No server. LAN play requires an iOS development build. For free UI and gameplay testing on iPhone, run `npx expo start --go`, scan the QR code in Expo Go, and tap **Offline demo** to play against three fake clients. Expo Go does not contain the Swift LAN module, so the app hides hosting and discovery there.
 
 ## Windows checks
 
@@ -83,6 +83,6 @@ Downloaded from [DO-Ui/bombparty-bot](https://raw.githubusercontent.com/DO-Ui/bo
 
 ## Verification status
 
-Verified on Windows: strict typecheck, 75 tests, Expo Doctor (20/20), iOS Metro export including `wordlist.txt`, Expo autolinking resolving `LanTransportModule`, and Expo config introspection showing the iOS privacy keys. These checks do **not** compile Swift or execute an iOS app. The first EAS build and two-/three-phone smoke tests still need to verify native compilation/signing, permission behavior and discovery, TCP/UDP traffic, keyboard behavior and UI layout.
+Verified on Windows: strict typecheck, 77 tests, Expo Doctor (20/20), iOS Metro export including `wordlist.txt`, Expo autolinking resolving `LanTransportModule`, and Expo config introspection showing the iOS privacy keys. These checks do **not** compile Swift or execute an iOS app. The first EAS build and two-/three-phone smoke tests still need to verify native compilation/signing, permission behavior and discovery, TCP/UDP traffic, keyboard behavior and UI layout.
 
 References: [Expo local modules](https://docs.expo.dev/modules/get-started/), [internal distribution](https://docs.expo.dev/build/internal-distribution/), [development builds](https://docs.expo.dev/develop/development-builds/use-development-builds/), [Apple local network privacy](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy), [Apple Network framework](https://developer.apple.com/documentation/network), and [React Native TextInput](https://reactnative.dev/docs/textinput).

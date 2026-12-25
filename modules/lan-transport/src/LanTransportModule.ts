@@ -1,4 +1,4 @@
-import { NativeModule, requireNativeModule } from 'expo';
+import { requireOptionalNativeModule, type NativeModule } from 'expo';
 
 import type { LanTransportEvents } from './LanTransport.types';
 
@@ -16,5 +16,5 @@ declare class LanTransportModule extends NativeModule<LanTransportEvents> {
   sendUnreliable(peerId: string, data: string): void;
 }
 
-// Throws on platforms/builds without the native module (Android, Expo Go, web).
-export default requireNativeModule<LanTransportModule>('LanTransport');
+// Expo Go and builds without the Swift module can still run the offline demo.
+export default requireOptionalNativeModule<LanTransportModule>('LanTransport');

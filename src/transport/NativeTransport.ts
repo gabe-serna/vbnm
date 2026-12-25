@@ -1,5 +1,7 @@
 import type { EventSubscription } from 'expo-modules-core';
 
+import lanTransportModule from '../../modules/lan-transport';
+
 import {
   type HostInfo,
   type PeerId,
@@ -7,23 +9,24 @@ import {
   type TransportListener,
 } from './Transport';
 
-type NativeModuleType = typeof import('../../modules/lan-transport').default;
+type NativeModuleType = NonNullable<typeof lanTransportModule>;
 
-/**
- * Transport backed by the local `lan-transport` Expo module (Swift / Network.framework).
- * The native module is required lazily so that tests and non-iOS builds can import this file.
- */
+/** Transport backed by the local Swift module in an iOS development build. */
 export class NativeTransport implements Transport {
   readonly kind = 'native-lan';
   private listeners = new Set<Partial<TransportListener>>();
   private subs: EventSubscription[] = [];
   private mod: NativeModuleType | null = null;
 
+  static isAvailable(): boolean {
+    return lanTransportModule !== null;
+  }
+
   private native(): NativeModuleType {
     if (!this.mod) {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      this.mod = (require('../../modules/lan-transport') as { default: NativeModuleType }).default;
-      this.attach(this.mod);
+      if (!lanTransportModule) throw new Error('LAN play requires a Word Bomb iOS development build.');
+      this.attach(lanTransportModule);
+      this.mod = lanTransportModule;
     }
     return this.mod;
   }
