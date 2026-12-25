@@ -1,13 +1,20 @@
 {
   "expo": {
-    "name": "scaffold",
-    "slug": "scaffold",
+    "name": "Word Bomb",
+    "slug": "word-bomb",
+    "scheme": "wordbomb",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.example.wordbomb",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocalNetworkUsageDescription": "Word Bomb uses your local network to find and connect to nearby players on the same Wi-Fi.",
+        "NSBonjourServices": ["_bombparty._tcp", "_bombparty._udp"]
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -18,8 +25,6 @@
       },
       "predictiveBackGestureEnabled": false
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": ["expo-asset"]
   }
 }

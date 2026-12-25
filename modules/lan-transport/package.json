@@ -1,0 +1,7 @@
+{
+  "name": "lan-transport",
+  "version": "1.0.0",
+  "description": "Local Expo module: Bonjour discovery, framed TCP and UDP via Network.framework",
+  "main": "index.ts",
+  "private": true
+}
